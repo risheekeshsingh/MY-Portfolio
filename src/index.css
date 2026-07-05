@@ -1,0 +1,193 @@
+@import "tailwindcss";
+
+/* NUCLEAR RESET: Kill all unexpected shadows and forcing theme variables */
+:root {
+  --bg-color: #0f172a !important;
+  --text-color: #ffffff !important;
+}
+
+/* 
+  ELIMINATE BLINKING CARET ON NON-INPUTS 
+  And provide an accessible focus ring instead of a nuclear reset.
+*/
+*:not(input):not(textarea):not(select) {
+  caret-color: transparent !important;
+}
+
+*:focus-visible {
+  outline: 2px solid rgba(59, 130, 246, 0.5) !important;
+  outline-offset: 2px !important;
+}
+
+*:focus:not(:focus-visible) {
+  outline: none !important;
+}
+
+div.fixed.inset-0, 
+div.fixed.z-40, 
+[class*="shadow-[inset"] {
+  box-shadow: none !important;
+  border: none !important;
+}
+
+html {
+  /* Native smooth scroll removed to avoid conflicts with Lenis */
+  scroll-behavior: auto !important;
+}
+
+/* Lenis Smooth Scroll Boilerplate */
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+html, body, #root {
+  background-color: transparent !important;
+  color: var(--text-color) !important;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  width: 100vw;
+  overflow-x: hidden;
+}
+
+/* Background Video Styles */
+.video-background-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  overflow: hidden;
+  background-color: var(--bg-color); /* Base theme color fallback */
+  animation: bgFadeIn 1.5s ease-in-out;
+}
+
+.video-background {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.video-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  /* Premium gradient overlay */
+  background: radial-gradient(circle at center, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.6) 100%);
+  pointer-events: none;
+}
+
+.mobile-fallback {
+  display: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  pointer-events: none;
+}
+
+@keyframes bgFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (max-width: 768px) {
+  .video-background {
+    display: none;
+  }
+  .mobile-fallback {
+    display: block;
+  }
+}
+
+/* Re-enable shadows ONLY for intentional Tailwind classes */
+.shadow-sm, .shadow-md, .shadow-lg, .shadow-xl, .shadow-2xl {
+  box-shadow: var(--tw-shadow) !important;
+}
+
+/* PREMIUM GLASSMORPHISM AND GLOW UTILITIES */
+.glass-card {
+  background: rgba(15, 23, 42, 0.4) !important;
+  backdrop-filter: blur(12px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+.glow-blue {
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.4);
+}
+
+.glow-hover:hover {
+  box-shadow: 0 0 30px rgba(59, 130, 246, 0.6);
+  transform: translateY(-2px);
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* 
+  PREMIUM NEON GLOW SYSTEM 
+  Adds a soft, animated gradient border with light emission.
+*/
+.neon-card {
+  position: relative !important;
+  background: rgba(15, 23, 42, 0.4) !important;
+  backdrop-filter: blur(12px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  transition: all 0.5s ease;
+}
+
+.neon-card::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  background: linear-gradient(45deg, #06b6d4, #3b82f6, #8b5cf6, #06b6d4);
+  background-size: 400% 400%;
+  z-index: -1;
+  border-radius: inherit;
+  filter: blur(8px);
+  opacity: 0.4;
+  animation: neon-glow-flow 8s ease infinite;
+  transition: opacity 0.5s ease;
+}
+
+.neon-card:hover::before {
+  opacity: 0.8;
+  filter: blur(12px);
+}
+
+@keyframes neon-glow-flow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
